@@ -1,2 +1,4 @@
 ollama
-ollama
+pymysql
+pillow
+pillow-heif
