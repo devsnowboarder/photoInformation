@@ -1,14 +1,17 @@
 #!/bin/bash
 set -e
 
-# Always move into the directory where this .sh file lives
 cd "$(dirname "$0")"
 
-# Sync the latest configuration.txt from GitHub
 git fetch origin
 git checkout origin/main -- configuration.txt
 
-# Locate an existing .venv (current folder or parent folder), or create one
+# Ensure Ollama server is running before analyzing new photos
+if ! curl -s http://127.0.0.1:11434/api/tags > /dev/null; then
+    nohup /usr/local/bin/ollama serve > /tmp/ollama.log 2>&1 &
+    sleep 3
+fi
+
 if [ -f ".venv/bin/python" ]; then
     VENV_DIR=".venv"
 elif [ -f "../.venv/bin/python" ]; then
@@ -18,18 +21,9 @@ else
     python3 -m venv "$VENV_DIR"
 fi
 
-# Upgrade pip so modern wheels (pymysql, pillow-heif) install cleanly
 "$VENV_DIR/bin/python" -m pip install --upgrade pip
+"$VENV_DIR/bin/pip" install -r requirements.txt
 
-# Install required packages (without -q so Jenkins logs any errors)
-if [ -f "requirements.txt" ]; then
-    "$VENV_DIR/bin/pip" install -r requirements.txt
-else
-    "$VENV_DIR/bin/pip" install ollama pymysql pillow pillow-heif
-fi
-
-# Run the script using the .venv Python interpreter
 "$VENV_DIR/bin/python" create_photo_albums.py
 
-# Upload generated HTML files using a relative path
 scp ./phto_album_html/*.html fastsnow@fastsnowboarder.com:/home2/fastsnow/public_html/photo_albums/
