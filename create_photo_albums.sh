@@ -6,9 +6,10 @@ cd "$(dirname "$0")"
 git fetch origin
 git checkout origin/main -- configuration.txt
 
-# Ensure Ollama server is running before analyzing new photos
-if ! curl -s http://127.0.0.1:11434/api/tags > /dev/null; then
-    nohup /usr/local/bin/ollama serve > /tmp/ollama.log 2>&1 &
+# Start Ollama if installed and not already running
+OLLAMA_BIN=$(command -v ollama || ls /opt/homebrew/bin/ollama /usr/local/bin/ollama 2>/dev/null | head -n 1)
+if [ -n "$OLLAMA_BIN" ] && ! curl -s http://127.0.0.1:11434/api/tags > /dev/null; then
+    nohup "$OLLAMA_BIN" serve > /tmp/ollama.log 2>&1 &
     sleep 3
 fi
 
@@ -26,4 +27,5 @@ fi
 
 "$VENV_DIR/bin/python" create_photo_albums.py
 
-scp ./phto_album_html/*.html fastsnow@fastsnowboarder.com:/home2/fastsnow/public_html/photo_albums/
+# Use rsync (or scp -O) to avoid remote shell startup banner errors
+rsync -avz ./phto_album_html/*.html fastsnow@fastsnowboarder.com:/home2/fastsnow/public_html/photo_albums/
