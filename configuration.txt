@@ -1,0 +1,52 @@
+[
+  {
+    "location": "/Volumes/FinalCutPro/hiroshima",
+    "photo_album": "hiroshima_photo.html",
+    "table_name": "asia",
+    "report_title": "Hiroshima Photo Atomic bomb"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/greece/acropolis",
+    "photo_album": "acropolis_photo.html",
+    "table_name": "greece",
+    "report_title": "Acropolis Photos"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/greece/Santorini_day2",
+    "photo_album": "santorini_photo.html",
+    "table_name": "greece",
+    "report_title": "Santorini Photoa"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/greece/Olympia",
+    "photo_album": "olympia_photo.html",
+    "table_name": "greece",
+    "report_title": "Olympia Photoa"
+  },
+
+  {
+    "location": "/Volumes/FinalCutPro/cappadocia",
+    "photo_album": "cappadocia_photo.html",
+    "table_name": "turkey",
+    "report_title": "Cappadocia Photoa"
+  },
+   {
+    "location": "/Volumes/FinalCutPro/SF49ers",
+    "photo_album": "sf49ers_photo.html",
+    "table_name": "sports",
+    "report_title": "San Francisco 49ers"
+  },
+    {
+    "location": "/Volumes/FinalCutPro/Giants",
+    "photo_album": "sfgiants_photo.html",
+    "table_name": "sports",
+    "report_title": "San Francisco Giants"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/SouthKorea/SouthKorea2016",
+    "photo_album": "South_Korea_2016_photo.html",
+    "table_name": "asia",
+    "report_title": "South Korea 2016"
+  }
+
+]
