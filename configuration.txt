@@ -1,4 +1,11 @@
 [
+
+{
+    "location": "/Volumes/FinalCutPro/WarriorsPictures",
+    "photo_album": "warriors_photo.html",
+    "table_name": "sports",
+    "report_title": "Warriors Pictures"
+  },
   {
     "location": "/Volumes/FinalCutPro/hiroshima",
     "photo_album": "hiroshima_photo.html",
