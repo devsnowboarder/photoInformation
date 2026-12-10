@@ -1,11 +1,20 @@
 [
 
+
 {
-    "location": "/Volumes/FinalCutPro/WarriorsPictures",
-    "photo_album": "warriors_photo.html",
-    "table_name": "sports",
-    "report_title": "Warriors Pictures"
+    "location": "/Volumes/FinalCutPro/England",
+    "photo_album": "england.html",
+    "table_name": "england",
+    "report_title": "Royal Yach Britannia"
   },
+
+{
+    "location": "/Volumes/FinalCutPro/Royal_Yach_Britannia",
+    "photo_album": "royal_yach.html",
+    "table_name": "england",
+    "report_title": "Royal Yach Britannia"
+  },
+
   {
     "location": "/Volumes/FinalCutPro/hiroshima",
     "photo_album": "hiroshima_photo.html",
@@ -50,10 +59,23 @@
     "report_title": "San Francisco Giants"
   },
   {
+    "location": "/Volumes/FinalCutPro/WarriorsPictures",
+    "photo_album": "warriors_photo.html",
+    "table_name": "sports",
+    "report_title": "Warriors Pictures"
+  },
+  {
     "location": "/Volumes/FinalCutPro/SouthKorea/SouthKorea2016",
     "photo_album": "South_Korea_2016_photo.html",
     "table_name": "asia",
     "report_title": "South Korea 2016"
+  },
+
+   {
+    "location": "/Volumes/FinalCutPro/DMZ",
+    "photo_album": "dmz_zone.html",
+    "table_name": "asia",
+    "report_title": "DMZ 2026"
   }
 
 ]
