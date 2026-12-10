@@ -91,13 +91,12 @@ echo "=== 4. Running Photo Album Pipeline ==="
 if [ -f "$SCRIPT_DIR/describe_photo.py" ]; then
     echo "Running describe_photo.py..."
     python "$SCRIPT_DIR/describe_photo.py"
+else
+    echo "Error: describe_photo.py not found in $SCRIPT_DIR"
+    exit 1
 fi
 
-echo "Running create_photo_albums.py..."
-python "$SCRIPT_DIR/create_photo_albums.py"
-
 echo "=== 5. Deploying Generated Albums to fastsnowboarder.com ==="
-# Update LOCAL_OUTPUT_DIR and REMOTE_DEST_DIR to match your exact output and cPanel paths
 LOCAL_OUTPUT_DIR="$SCRIPT_DIR/albums/"
 REMOTE_DEST_DIR="fastsnow@fastsnowboarder.com:~/public_html/photo_albums/"
 
