@@ -39,6 +39,14 @@
     "table_name": "newyork",
     "report_title": "Egypt"
   },
+
+
+  {
+    "location": "/Volumes/FinalCutPro/newyork/paintings",
+    "photo_album": "New_York_Painting.html",
+    "table_name": "newyork",
+    "report_title": "Paintings"
+  },
   {
     "location": "/Volumes/FinalCutPro/Bath",
     "photo_album": "bath.html",
@@ -148,5 +156,13 @@
     "photo_album": "titanic.html",
     "table_name": "sandiego",
     "report_title": "Titanic"
+  },
+
+  {
+    "/Volumes/FinalCutPro/Seregeti_Tanzania",
+    "photo_album": "tanzania.html",
+    "table_name": "africa",
+    "report_title": "Seregeti Tanzania"
   }
+
 ]
