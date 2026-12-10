@@ -5,6 +5,31 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
+echo "=== 0. Syncing Latest Code & configuration.txt from GitHub ==="
+if [ -d "$SCRIPT_DIR/.git" ]; then
+    # Fetch latest remote commits
+    git fetch origin main
+    # Update specifically configuration.txt (or use 'git pull --ff-only origin main' to update the entire repo)
+    if git cat-file -e origin/main:configuration.txt 2>/dev/null; then
+        echo "Pulling latest configuration.txt from GitHub (origin/main)..."
+        git checkout origin/main -- configuration.txt
+    else
+        echo "configuration.txt not found on origin/main; checking local fallback..."
+    fi
+fi
+
+# Fallback: copy local configuration.txt if stored outside git workspace and not pulled from GitHub
+if [ ! -f "$SCRIPT_DIR/configuration.txt" ] && [ -f "$HOME/.config/photoInformation/configuration.txt" ]; then
+    echo "Copying fallback configuration.txt from ~/.config/photoInformation/..."
+    cp -f "$HOME/.config/photoInformation/configuration.txt" "$SCRIPT_DIR/configuration.txt"
+fi
+
+# Verify configuration.txt exists before proceeding
+if [ ! -f "$SCRIPT_DIR/configuration.txt" ]; then
+    echo "Error: configuration.txt not found in GitHub or $HOME/.config/photoInformation/"
+    exit 1
+fi
+
 echo "=== 1. Setting up Python Virtual Environment ==="
 # Prefer Homebrew Python 3.12+ if available, otherwise fallback to system python3
 PYTHON_BIN="$(command -v python3)"
@@ -62,12 +87,7 @@ if ! ollama list | grep -q "^llava"; then
     ollama pull llava
 fi
 
-echo "=== 4. Syncing Config & Running Photo Album Pipeline ==="
-# Optional: copy local configuration.txt if stored outside git workspace
-if [ -f "$HOME/.config/photoInformation/configuration.txt" ] && [ ! -f "$SCRIPT_DIR/configuration.txt" ]; then
-    cp -f "$HOME/.config/photoInformation/configuration.txt" "$SCRIPT_DIR/configuration.txt"
-fi
-
+echo "=== 4. Running Photo Album Pipeline ==="
 if [ -f "$SCRIPT_DIR/describe_photo.py" ]; then
     echo "Running describe_photo.py..."
     python "$SCRIPT_DIR/describe_photo.py"
