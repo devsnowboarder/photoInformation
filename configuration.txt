@@ -60,6 +60,7 @@
     "table_name": "asia",
     "report_title": "Snow Monkey"
   },
+
   {
     "location": "/Volumes/FinalCutPro/hiroshima",
     "photo_album": "hiroshima_photo.html",
@@ -126,12 +127,7 @@
     "table_name": "asia",
     "report_title": "DMZ 2026"
   },
-  {
-    "location": "/Volumes/FinalCutPro/TeamLab",
-    "photo_album": "teamlab.html",
-    "table_name": "asia",
-    "report_title": "Team Lab"
-  },
+
   {
     "location": "/Volumes/FinalCutPro/titanic",
     "photo_album": "titanic.html",
