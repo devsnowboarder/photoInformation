@@ -42,12 +42,6 @@
     "table_name": "england",
     "report_title": "Royal Yacht Britannia"
   },
-  {
-    "location": "/Volumes/FinalCutPro/bambooGarden",
-    "photo_album": "bambooGarden_photo.html",
-    "table_name": "asia",
-    "report_title": "Bamboo Garden"
-  },
  {
     "location": "/Volumes/FinalCutPro/AsiaFoodMarket",
     "photo_album": "asianfood_photo.html",
