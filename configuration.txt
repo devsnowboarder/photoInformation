@@ -48,12 +48,6 @@
     "table_name": "asia",
     "report_title": "Asian Food Market"
   },
-   {
-    "location": "/Volumes/FinalCutPro/snowMonkey",
-    "photo_album": "snowmonkey_photo.html",
-    "table_name": "asia",
-    "report_title": "Snow Monkey"
-  },
 
   {
     "location": "/Volumes/FinalCutPro/hiroshima",
