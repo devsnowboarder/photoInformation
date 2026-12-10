@@ -1,3 +1,6 @@
+Json
+
+
 [
 
 
@@ -5,18 +8,18 @@
     "location": "/Volumes/FinalCutPro/England",
     "photo_album": "england.html",
     "table_name": "england",
-    "report_title": "Royal Yach Britannia"
+    "report_title": "England"
   },
 
 {
     "location": "/Volumes/FinalCutPro/Royal_Yach_Britannia",
     "photo_album": "royal_yach.html",
     "table_name": "england",
-    "report_title": "Royal Yach Britannia"
+    "report_title": "Royal Yacht Britannia"
   },
 
 {
-    "location": "/Volumes/FinalCutPro/bambooGarden',
+    "location": "/Volumes/FinalCutPro/bambooGarden",
     "photo_album": "bambooGarden_photo.html",
     "table_name": "asia",
     "report_title": "Bamboo Garden"
@@ -24,7 +27,7 @@
 
 
 {
-    "location": " /Volumes/FinalCutPro/naraPark",
+    "location": "/Volumes/FinalCutPro/naraPark",
     "photo_album": "naraPark_photo.html",
     "table_name": "asia",
     "report_title": "Nara Deer Park"
@@ -39,32 +42,32 @@
     "location": "/Volumes/FinalCutPro/greece/acropolis",
     "photo_album": "acropolis_photo.html",
     "table_name": "greece",
-    "report_title": "Acropolis Photos"
+    "report_title": "Acropolis"
   },
   {
     "location": "/Volumes/FinalCutPro/greece/Santorini_day2",
     "photo_album": "santorini_photo.html",
     "table_name": "greece",
-    "report_title": "Santorini Photoa"
+    "report_title": "Santorini "
   },
   {
     "location": "/Volumes/FinalCutPro/greece/Olympia",
     "photo_album": "olympia_photo.html",
     "table_name": "greece",
-    "report_title": "Olympia Photoa"
+    "report_title": "Olympia"
   },
 
 {
     "location": "/Volumes/FinalCutPro/Basilica",
     "photo_album": "basilica_photo.html",
     "table_name": "turkey",
-    "report_title": "Basilica Photo"
+    "report_title": "Basilica"
   },
   {
     "location": "/Volumes/FinalCutPro/cappadocia",
     "photo_album": "cappadocia_photo.html",
     "table_name": "turkey",
-    "report_title": "Cappadociak"
+    "report_title": "Cappadocia"
   },
    {
     "location": "/Volumes/FinalCutPro/SF49ers",
