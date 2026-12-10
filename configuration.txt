@@ -68,6 +68,18 @@
     "report_title": "Acropolis"
   },
   {
+    "location": "/Volumes/FinalCutPro/greece/Athen",
+    "photo_album": "athen_photo.html",
+    "table_name": "greece",
+    "report_title": "Athens"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/greece/Archaelogical",
+    "photo_album": "Archaelogical.html",
+    "table_name": "greece",
+    "report_title": "Archaeological"
+  },
+  {
     "location": "/Volumes/FinalCutPro/greece/Santorini_day2",
     "photo_album": "santorini_photo.html",
     "table_name": "greece",
