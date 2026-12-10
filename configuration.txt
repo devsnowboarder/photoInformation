@@ -5,22 +5,18 @@
     "table_name": "newyork",
     "report_title": "War Warriors"
   },
-
-
-{
+  {
     "location": "/Volumes/FinalCutPro/newyork/Empire",
     "photo_album": "empire.html",
     "table_name": "newyork",
     "report_title": "Empire State Building"
   },
-
-{
+  {
     "location": "/Volumes/FinalCutPro/newyork/statueLibrirty",
     "photo_album": "statue_librirty.html",
     "table_name": "newyork",
-    "report_title": "Statue of Liberity"
+    "report_title": "Statue of Liberty"
   },
-
   {
     "location": "/Volumes/FinalCutPro/Angel_Island",
     "photo_album": "angel_island.html",
@@ -39,8 +35,6 @@
     "table_name": "newyork",
     "report_title": "Egypt"
   },
-
-
   {
     "location": "/Volumes/FinalCutPro/newyork/paintings",
     "photo_album": "New_York_Painting.html",
@@ -65,13 +59,12 @@
     "table_name": "england",
     "report_title": "Royal Yacht Britannia"
   },
- {
+  {
     "location": "/Volumes/FinalCutPro/AsiaFoodMarket",
     "photo_album": "asianfood_photo.html",
     "table_name": "asia",
     "report_title": "Asian Food Market"
   },
-
   {
     "location": "/Volumes/FinalCutPro/hiroshima",
     "photo_album": "hiroshima_photo.html",
@@ -150,19 +143,16 @@
     "table_name": "asia",
     "report_title": "DMZ 2026"
   },
-
   {
     "location": "/Volumes/FinalCutPro/titanic",
     "photo_album": "titanic.html",
     "table_name": "sandiego",
     "report_title": "Titanic"
   },
-
   {
-    "/Volumes/FinalCutPro/Seregeti_Tanzania",
+    "location": "/Volumes/FinalCutPro/Seregeti_Tanzania",
     "photo_album": "tanzania.html",
     "table_name": "africa",
-    "report_title": "Seregeti Tanzania"
+    "report_title": "Serengeti Tanzania"
   }
-
 ]
