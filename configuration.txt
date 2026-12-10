@@ -13,6 +13,7 @@
     "table_name": "newyork",
     "report_title": "Empire State Building"
   },
+
 {
     "location": "/Volumes/FinalCutPro/newyork/statueLibrirty",
     "photo_album": "statue_librirty.html",
