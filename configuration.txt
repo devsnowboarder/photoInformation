@@ -1,4 +1,11 @@
 [
+
+   {
+    "location": "/Volumes/FinalCutPro/Shimogamo",
+    "photo_album": "shimogamo.html",
+    "table_name": "asia",
+    "report_title": "Shimogamo"
+  },
   {
     "location": "/Volumes/FinalCutPro/England",
     "photo_album": "england.html",
