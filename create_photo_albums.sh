@@ -99,7 +99,7 @@ python "$SCRIPT_DIR/create_photo_albums.py"
 echo "=== 5. Deploying Generated Albums to fastsnowboarder.com ==="
 # Update LOCAL_OUTPUT_DIR and REMOTE_DEST_DIR to match your exact output and cPanel paths
 LOCAL_OUTPUT_DIR="$SCRIPT_DIR/albums/"
-REMOTE_DEST_DIR="fastsnow@fastsnowboarder.com:~/public_html/photos/"
+REMOTE_DEST_DIR="fastsnow@fastsnowboarder.com:~/public_html/photo_albums/"
 
 if [ -d "$LOCAL_OUTPUT_DIR" ]; then
     rsync -avz --partial --bwlimit=2000 \
