@@ -1,47 +1,93 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
-# Always move into the directory where this .sh file lives
-cd "$(dirname "$0")"
+# Resolve the directory where this script lives (works in both Jenkins & local runs)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
 
-# Sync the latest configuration.txt from GitHub
-git fetch origin
-git checkout origin/main -- configuration.txt
-
-# Locate Ollama and start the background server if it isn't running
-OLLAMA_BIN=$(command -v ollama || ls /opt/homebrew/bin/ollama /usr/local/bin/ollama /Applications/Ollama.app/Contents/Resources/ollama 2>/dev/null | head -n 1)
-if [ -n "$OLLAMA_BIN" ]; then
-    if ! curl -s http://127.0.0.1:11434/api/tags > /dev/null; then
-        nohup "$OLLAMA_BIN" serve > /tmp/ollama.log 2>&1 &
-        sleep 3
+echo "=== 1. Setting up Python Virtual Environment ==="
+# Prefer Homebrew Python 3.12+ if available, otherwise fallback to system python3
+PYTHON_BIN="$(command -v python3)"
+for candidate in /opt/homebrew/bin/python3.14 /opt/homebrew/bin/python3.13 /opt/homebrew/bin/python3.12 /opt/homebrew/bin/python3; do
+    if [ -x "$candidate" ]; then
+        PYTHON_BIN="$candidate"
+        break
     fi
+done
 
-    # Automatically pull the llava vision model if it is missing on this Mac
-    if ! curl -s http://127.0.0.1:11434/api/tags | grep -q '"llava'; then
-        "$OLLAMA_BIN" pull llava
+if [ -d "$SCRIPT_DIR/.venv" ]; then
+    VENV_DIR="$SCRIPT_DIR/.venv"
+elif [ -d "$SCRIPT_DIR/venv" ]; then
+    VENV_DIR="$SCRIPT_DIR/venv"
+else
+    VENV_DIR="$SCRIPT_DIR/.venv"
+    echo "Creating virtual environment at $VENV_DIR using $PYTHON_BIN..."
+    "$PYTHON_BIN" -m venv "$VENV_DIR"
+fi
+
+# Activate virtual environment
+source "$VENV_DIR/bin/activate"
+
+echo "=== 2. Installing / Verifying Dependencies ==="
+pip install --upgrade pip --quiet
+if [ -f "$SCRIPT_DIR/requirements.txt" ]; then
+    pip install -r "$SCRIPT_DIR/requirements.txt" --quiet
+fi
+# Ensure core packages exist even if requirements.txt is incomplete
+pip install ollama pymysql pillow pillow-heif --quiet
+
+echo "=== 3. Checking Local Ollama Service & Model ==="
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+OLLAMA_STARTED_BY_JOB=0
+
+cleanup() {
+    if [ "$OLLAMA_STARTED_BY_JOB" -eq 1 ] && [ -n "${OLLAMA_PID:-}" ]; then
+        echo "Stopping job-scoped Ollama server (PID: $OLLAMA_PID)..."
+        kill "$OLLAMA_PID" 2>/dev/null || true
     fi
+}
+trap cleanup EXIT
+
+if ! curl -sf http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
+    echo "Ollama server not running. Starting temporary Ollama instance..."
+    ollama serve >/tmp/ollama_jenkins.log 2>&1 &
+    OLLAMA_PID=$!
+    OLLAMA_STARTED_BY_JOB=1
+    sleep 5
 fi
 
-# Locate an existing .venv (current folder or parent folder), or create one
-if [ -f ".venv/bin/python" ]; then
-    VENV_DIR=".venv"
-elif [ -f "../.venv/bin/python" ]; then
-    VENV_DIR="../.venv"
+# Verify llava model is pulled
+if ! ollama list | grep -q "^llava"; then
+    echo "Pulling llava model..."
+    ollama pull llava
+fi
+
+echo "=== 4. Syncing Config & Running Photo Album Pipeline ==="
+# Optional: copy local configuration.txt if stored outside git workspace
+if [ -f "$HOME/.config/photoInformation/configuration.txt" ] && [ ! -f "$SCRIPT_DIR/configuration.txt" ]; then
+    cp -f "$HOME/.config/photoInformation/configuration.txt" "$SCRIPT_DIR/configuration.txt"
+fi
+
+if [ -f "$SCRIPT_DIR/describe_photo.py" ]; then
+    echo "Running describe_photo.py..."
+    python "$SCRIPT_DIR/describe_photo.py"
+fi
+
+echo "Running create_photo_albums.py..."
+python "$SCRIPT_DIR/create_photo_albums.py"
+
+echo "=== 5. Deploying Generated Albums to fastsnowboarder.com ==="
+# Update LOCAL_OUTPUT_DIR and REMOTE_DEST_DIR to match your exact output and cPanel paths
+LOCAL_OUTPUT_DIR="$SCRIPT_DIR/albums/"
+REMOTE_DEST_DIR="fastsnow@fastsnowboarder.com:~/public_html/photos/"
+
+if [ -d "$LOCAL_OUTPUT_DIR" ]; then
+    rsync -avz --partial --bwlimit=2000 \
+        --exclude='*.HEIC' --exclude='*.heic' --exclude='*.MOV' --exclude='*.mov' \
+        -e "ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ConnectTimeout=30 -o BatchMode=yes" \
+        "$LOCAL_OUTPUT_DIR" "$REMOTE_DEST_DIR"
 else
-    VENV_DIR=".venv"
-    python3 -m venv "$VENV_DIR"
+    echo "Warning: Output directory $LOCAL_OUTPUT_DIR not found; skipping rsync."
 fi
 
-# Upgrade pip and install dependencies from requirements.txt
-"$VENV_DIR/bin/python" -m pip install --upgrade pip
-if [ -f "requirements.txt" ]; then
-    "$VENV_DIR/bin/pip" install -r requirements.txt
-else
-    "$VENV_DIR/bin/pip" install ollama pymysql pillow pillow-heif
-fi
-
-# Run the photo album generator script
-"$VENV_DIR/bin/python" create_photo_albums.py
-
-# Upload generated HTML files to fastsnowboarder.com
-rsync -avz ./phto_album_html/*.html fastsnow@fastsnowboarder.com:/home2/fastsnow/public_html/photo_albums/
+echo "=== Build & Deployment Complete ==="
