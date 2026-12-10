@@ -7,6 +7,12 @@
     "report_title": "Shimogamo"
   },
   {
+    "location": "/Volumes/FinalCutPro/Bath",
+    "photo_album": "bath.html",
+    "table_name": "england",
+    "report_title": "Bath"
+  },
+  {
     "location": "/Volumes/FinalCutPro/England",
     "photo_album": "england.html",
     "table_name": "england",
@@ -95,5 +101,17 @@
     "photo_album": "dmz_zone.html",
     "table_name": "asia",
     "report_title": "DMZ 2026"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/TeamLab",
+    "photo_album": "teamlab.html",
+    "table_name": "asia",
+    "report_title": "Team Lab"
+   },
+ {
+    "location": "/Volumes/FinalCutPro/titanic",
+    "photo_album": "titanic.html",
+    "table_name": "sandiego",
+    "report_title": "Titanic"
   }
 ]
