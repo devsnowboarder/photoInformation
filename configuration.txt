@@ -1,32 +1,23 @@
-Json
-
-
 [
-
-
-{
+  {
     "location": "/Volumes/FinalCutPro/England",
     "photo_album": "england.html",
     "table_name": "england",
     "report_title": "England"
   },
-
-{
+  {
     "location": "/Volumes/FinalCutPro/Royal_Yach_Britannia",
     "photo_album": "royal_yach.html",
     "table_name": "england",
     "report_title": "Royal Yacht Britannia"
   },
-
-{
+  {
     "location": "/Volumes/FinalCutPro/bambooGarden",
     "photo_album": "bambooGarden_photo.html",
     "table_name": "asia",
     "report_title": "Bamboo Garden"
   },
-
-
-{
+  {
     "location": "/Volumes/FinalCutPro/naraPark",
     "photo_album": "naraPark_photo.html",
     "table_name": "asia",
@@ -36,7 +27,7 @@ Json
     "location": "/Volumes/FinalCutPro/hiroshima",
     "photo_album": "hiroshima_photo.html",
     "table_name": "asia",
-    "report_title": "Hiroshima Photo Atomic bomb"
+    "report_title": "Hiroshima Atomic Bomb"
   },
   {
     "location": "/Volumes/FinalCutPro/greece/acropolis",
@@ -48,7 +39,7 @@ Json
     "location": "/Volumes/FinalCutPro/greece/Santorini_day2",
     "photo_album": "santorini_photo.html",
     "table_name": "greece",
-    "report_title": "Santorini "
+    "report_title": "Santorini"
   },
   {
     "location": "/Volumes/FinalCutPro/greece/Olympia",
@@ -56,8 +47,7 @@ Json
     "table_name": "greece",
     "report_title": "Olympia"
   },
-
-{
+  {
     "location": "/Volumes/FinalCutPro/Basilica",
     "photo_album": "basilica_photo.html",
     "table_name": "turkey",
@@ -69,13 +59,13 @@ Json
     "table_name": "turkey",
     "report_title": "Cappadocia"
   },
-   {
+  {
     "location": "/Volumes/FinalCutPro/SF49ers",
     "photo_album": "sf49ers_photo.html",
     "table_name": "sports",
     "report_title": "San Francisco 49ers"
   },
-    {
+  {
     "location": "/Volumes/FinalCutPro/Giants",
     "photo_album": "sfgiants_photo.html",
     "table_name": "sports",
@@ -93,12 +83,10 @@ Json
     "table_name": "asia",
     "report_title": "South Korea 2016"
   },
-
-   {
+  {
     "location": "/Volumes/FinalCutPro/DMZ",
     "photo_album": "dmz_zone.html",
     "table_name": "asia",
     "report_title": "DMZ 2026"
   }
-
 ]
