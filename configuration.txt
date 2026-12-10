@@ -5,8 +5,15 @@
     "table_name": "newyork",
     "report_title": "War Warriors"
   },
+
   {
-    "location": "/Volumes/FinalCutPro/NewYork/immgrations",
+    "location": "/Volumes/FinalCutPro/Angel_Island",
+    "photo_album": "angel_island.html",
+    "table_name": "sanfrancisco",
+    "report_title": "Angel Island"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/NewYork/immigrations",
     "photo_album": "NewYork_Immigration.html",
     "table_name": "newyork",
     "report_title": "Immigration"
@@ -16,12 +23,6 @@
     "photo_album": "NewYork_Egypt.html",
     "table_name": "newyork",
     "report_title": "Egypt"
-  },
-  {
-    "location": "/Volumes/FinalCutPro/Shimogamo",
-    "photo_album": "shimogamo.html",
-    "table_name": "asia",
-    "report_title": "Shimogamo"
   },
   {
     "location": "/Volumes/FinalCutPro/Bath",
@@ -51,7 +52,7 @@
     "location": "/Volumes/FinalCutPro/AsiaFoodMarket",
     "photo_album": "asianfood_photo.html",
     "table_name": "asia",
-    "report_title": "Asian Food"
+    "report_title": "Asian Food Market"
   },
    {
     "location": "/Volumes/FinalCutPro/snowMonkey",
