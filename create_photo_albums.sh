@@ -7,9 +7,7 @@ cd "$SCRIPT_DIR"
 
 echo "=== 0. Syncing Latest Code & configuration.txt from GitHub ==="
 if [ -d "$SCRIPT_DIR/.git" ]; then
-    # Fetch latest remote commits
     git fetch origin main
-    # Update specifically configuration.txt (or use 'git pull --ff-only origin main' to update the entire repo)
     if git cat-file -e origin/main:configuration.txt 2>/dev/null; then
         echo "Pulling latest configuration.txt from GitHub (origin/main)..."
         git checkout origin/main -- configuration.txt
@@ -88,11 +86,11 @@ if ! ollama list | grep -q "^llava"; then
 fi
 
 echo "=== 4. Running Photo Album Pipeline ==="
-if [ -f "$SCRIPT_DIR/describe_photo.py" ]; then
-    echo "Running describe_photo.py..."
-    python "$SCRIPT_DIR/describe_photo.py"
+if [ -f "$SCRIPT_DIR/create_photo_albums.py" ]; then
+    echo "Running create_photo_albums.py..."
+    python "$SCRIPT_DIR/create_photo_albums.py"
 else
-    echo "Error: describe_photo.py not found in $SCRIPT_DIR"
+    echo "Error: create_photo_albums.py not found in $SCRIPT_DIR"
     exit 1
 fi
 
