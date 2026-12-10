@@ -15,6 +15,20 @@
     "report_title": "Royal Yach Britannia"
   },
 
+{
+    "location": "/Volumes/FinalCutPro/bambooGarden',
+    "photo_album": "bambooGarden_photo.html",
+    "table_name": "asia",
+    "report_title": "Bamboo Garden"
+  },
+
+
+{
+    "location": " /Volumes/FinalCutPro/naraPark",
+    "photo_album": "naraPark_photo.html",
+    "table_name": "asia",
+    "report_title": "Nara Deer Park"
+  },
   {
     "location": "/Volumes/FinalCutPro/hiroshima",
     "photo_album": "hiroshima_photo.html",
@@ -40,11 +54,17 @@
     "report_title": "Olympia Photoa"
   },
 
+{
+    "location": "/Volumes/FinalCutPro/Basilica",
+    "photo_album": "basilica_photo.html",
+    "table_name": "turkey",
+    "report_title": "Basilica Photo"
+  },
   {
     "location": "/Volumes/FinalCutPro/cappadocia",
     "photo_album": "cappadocia_photo.html",
     "table_name": "turkey",
-    "report_title": "Cappadocia Photoa"
+    "report_title": "Cappadociak"
   },
    {
     "location": "/Volumes/FinalCutPro/SF49ers",
