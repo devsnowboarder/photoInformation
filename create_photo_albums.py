@@ -18,8 +18,9 @@ ALLOWED_EXTS = {".heic", ".jpg", ".jpeg"}
 EXCLUDED_EXTS = {".mp4", ".m4v", ".dng"}
 SCRIPT_DIR = Path(__file__).resolve().parent
 CRED_PATH = SCRIPT_DIR / "credential.txt"
+FALLBACK_CRED_PATH = Path.home() / ".config" / "photoInformation" / "credential.txt"
 CONFIG_PATH = SCRIPT_DIR / "configuration.txt"
-DEFAULT_OUTPUT_DIR = SCRIPT_DIR / "phto_album_html"
+DEFAULT_OUTPUT_DIR = SCRIPT_DIR / "albums"
 
 
 def load_key_value_file(file_path: Path) -> dict[str, str]:
@@ -73,7 +74,8 @@ def read_album_configs(config_path: Path = CONFIG_PATH) -> list[dict[str, str]]:
 
 
 def get_mysql_connection(cred_path: Path = CRED_PATH) -> pymysql.connections.Connection:
-    creds = load_key_value_file(cred_path)
+    resolved_path = cred_path if cred_path.is_file() else FALLBACK_CRED_PATH
+    creds = load_key_value_file(resolved_path)
     return pymysql.connect(
         host=creds.get("host", "fastsnowboarder.com"),
         port=int(creds.get("port", 3306)),
