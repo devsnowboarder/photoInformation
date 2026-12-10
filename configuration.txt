@@ -1,6 +1,23 @@
 [
-
-   {
+  {
+    "location": "/Volumes/FinalCutPro/NewYork/warWarriors",
+    "photo_album": "War_Warriors.html",
+    "table_name": "newyork",
+    "report_title": "War Warriors"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/NewYork/immgrations",
+    "photo_album": "NewYork_Immgration.html",
+    "table_name": "newyork",
+    "report_title": "Immigration"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/NewYork/egypt",
+    "photo_album": "NewYork_Egypt.html",
+    "table_name": "newyork",
+    "report_title": "Egypt"
+  },
+  {
     "location": "/Volumes/FinalCutPro/Shimogamo",
     "photo_album": "shimogamo.html",
     "table_name": "asia",
@@ -107,8 +124,8 @@
     "photo_album": "teamlab.html",
     "table_name": "asia",
     "report_title": "Team Lab"
-   },
- {
+  },
+  {
     "location": "/Volumes/FinalCutPro/titanic",
     "photo_album": "titanic.html",
     "table_name": "sandiego",
