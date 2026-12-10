@@ -2,37 +2,62 @@ from collections import defaultdict
 import html
 import json
 from pathlib import Path
+import re
 
 # Resolve paths relative to this script's project root directory
 PROJECT_ROOT = Path(__file__).resolve().parent
 INPUT_CONFIG = PROJECT_ROOT / "configuration.txt"
-OUTPUT_HTML = PROJECT_ROOT / "indexTest.html"
-
-CATEGORY_LABELS = {
-    "newyork": "New York",
-    "sanfrancisco": "San Francisco",
-    "sandiego": "San Diego",
-    "england": "England",
-    "asia": "Asia",
-    "greece": "Greece",
-    "turkey": "Turkey",
-    "sports": "Sports",
-}
+OUTPUT_HTML = PROJECT_ROOT / "indexPhoto.html"
 
 
-def load_config(config_path: Path) -> list[dict]:
+def format_table_label(table_name: str, custom_labels: dict[str, str]) -> str:
+  """Resolve a display label from configuration.txt, falling back to clean formatting."""
+  if table_name in custom_labels:
+    return custom_labels[table_name]
+
+  # Split camelCase/snake_case and common joined prefixes (e.g., "newyork" -> "New York")
+  spaced = re.sub(r"[_-]+", " ", table_name)
+  spaced = re.sub(
+      r"^(new|san|los|las|south|north|east|west)([a-z])",
+      r"\1 \2",
+      spaced,
+      flags=re.IGNORECASE,
+  )
+  return spaced.title()
+
+
+def load_config(config_path: Path) -> tuple[list[dict], dict[str, str]]:
   if not config_path.exists():
     raise FileNotFoundError(f"Configuration file not found: {config_path}")
 
   raw_text = config_path.read_text(encoding="utf-8").strip()
-  # Strip optional "Json" prefix if present before the JSON array
   if raw_text.lower().startswith("json"):
     raw_text = raw_text[4:].lstrip()
 
-  return json.loads(raw_text)
+  parsed = json.loads(raw_text)
+
+  # Format A: Object with explicit "category_labels" and "albums"
+  if isinstance(parsed, dict):
+    custom_labels = parsed.get("category_labels", {})
+    albums = parsed.get("albums", [])
+    return albums, custom_labels
+
+  # Format B: Standard JSON list (reads optional per-item "category_label")
+  if isinstance(parsed, list):
+    custom_labels = {}
+    for item in parsed:
+      table_name = item.get("table_name")
+      if table_name and item.get("category_label"):
+        custom_labels[table_name] = item["category_label"]
+    return parsed, custom_labels
+
+  raise ValueError(
+      "Unsupported JSON structure in configuration.txt (expected list or"
+      " object)."
+  )
 
 
-def build_html(albums: list[dict]) -> str:
+def build_html(albums: list[dict], custom_labels: dict[str, str]) -> str:
   grouped = defaultdict(list)
   for item in albums:
     grouped[item.get("table_name", "other")].append(item)
@@ -42,7 +67,7 @@ def build_html(albums: list[dict]) -> str:
       f" ({len(albums)})</button>"
   ]
   for table_name, items in grouped.items():
-    label = CATEGORY_LABELS.get(table_name, table_name.title())
+    label = format_table_label(table_name, custom_labels)
     safe_key = html.escape(table_name)
     filter_buttons.append(
         f'<button class="filter-btn" data-filter="{safe_key}">{html.escape(label)}'
@@ -51,7 +76,7 @@ def build_html(albums: list[dict]) -> str:
 
   sections_html = []
   for table_name, items in grouped.items():
-    label = CATEGORY_LABELS.get(table_name, table_name.title())
+    label = format_table_label(table_name, custom_labels)
     safe_key = html.escape(table_name)
 
     cards = []
@@ -243,10 +268,10 @@ def build_html(albums: list[dict]) -> str:
 
 
 def main():
-  data = load_config(INPUT_CONFIG)
-  html_output = build_html(data)
+  albums, custom_labels = load_config(INPUT_CONFIG)
+  html_output = build_html(albums, custom_labels)
   OUTPUT_HTML.write_text(html_output, encoding="utf-8")
-  print(f"Generated {OUTPUT_HTML} from {INPUT_CONFIG} ({len(data)} albums).")
+  print(f"Generated {OUTPUT_HTML} from {INPUT_CONFIG} ({len(albums)} albums).")
 
 
 if __name__ == "__main__":

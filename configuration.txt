@@ -6,6 +6,20 @@
     "report_title": "War Warriors"
   },
 
+
+{
+    "location": "/Volumes/FinalCutPro/newyork/Empire",
+    "photo_album": "empire.html",
+    "table_name": "newyork",
+    "report_title": "Empire State Building"
+  },
+{
+    "location": "/Volumes/FinalCutPro/newyork/statueLibrirty",
+    "photo_album": "statue_librirty.html",
+    "table_name": "newyork",
+    "report_title": "Statue of Liberity"
+  },
+
   {
     "location": "/Volumes/FinalCutPro/Angel_Island",
     "photo_album": "angel_island.html",
