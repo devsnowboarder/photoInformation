@@ -7,7 +7,7 @@
   },
   {
     "location": "/Volumes/FinalCutPro/NewYork/immgrations",
-    "photo_album": "NewYork_Immgration.html",
+    "photo_album": "NewYork_Immigration.html",
     "table_name": "newyork",
     "report_title": "Immigration"
   },
@@ -47,11 +47,17 @@
     "table_name": "asia",
     "report_title": "Bamboo Garden"
   },
-  {
-    "location": "/Volumes/FinalCutPro/naraPark",
-    "photo_album": "naraPark_photo.html",
+ {
+    "location": "/Volumes/FinalCutPro/AsiaFoodMarket",
+    "photo_album": "asianfood_photo.html",
     "table_name": "asia",
-    "report_title": "Nara Deer Park"
+    "report_title": "Asian Food"
+  },
+   {
+    "location": "/Volumes/FinalCutPro/snowMonkey",
+    "photo_album": "snowmonkey_photo.html",
+    "table_name": "asia",
+    "report_title": "Snow Monkey"
   },
   {
     "location": "/Volumes/FinalCutPro/hiroshima",
