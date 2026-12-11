@@ -119,6 +119,7 @@
     "table_name": "greece",
     "report_title": "Olympic Stadium"
   },
+
   {
     "location": "/Volumes/FinalCutPro/Basilica",
     "photo_album": "basilica_photo.html",
