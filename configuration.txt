@@ -101,14 +101,12 @@
     "table_name": "greece",
     "report_title": "Olympia"
   },
-
-{
+  {
     "location": "/Volumes/FinalCutPro/greece/Warmemorial",
     "photo_album": "war_memorial.html",
     "table_name": "greece",
     "report_title": "War Memorial"
   },
-
   {
     "location": "/Volumes/FinalCutPro/greece/Delphi",
     "photo_album": "delphi.html",
@@ -168,5 +166,17 @@
     "photo_album": "tanzania.html",
     "table_name": "africa",
     "report_title": "Serengeti Tanzania"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Kings_landing",
+    "photo_album": "kingslanding.html",
+    "table_name": "croatia",
+    "report_title": "Kings Landing"
+  },
+  {
+    "location": "/Volumes/michaelPhotos/milan/images",
+    "photo_album": "milan.html",
+    "table_name": "italy",
+    "report_title": "Milan"
   }
 ]
