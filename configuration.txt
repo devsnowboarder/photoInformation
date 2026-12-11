@@ -113,13 +113,18 @@
     "table_name": "greece",
     "report_title": "Delphi"
   },
- {
+  {
     "location": "/Volumes/FinalCutPro/greece/olympic_stadium",
     "photo_album": "olympicStadium.html",
     "table_name": "greece",
     "report_title": "Olympic Stadium"
   },
-
+  {
+    "location": "/Volumes/FinalCutPro/greece/ZESUS",
+    "photo_album": "zesus.html",
+    "table_name": "greece",
+    "report_title": "ZESUS"
+  },
   {
     "location": "/Volumes/FinalCutPro/Basilica",
     "photo_album": "basilica_photo.html",
@@ -173,6 +178,18 @@
     "photo_album": "tanzania.html",
     "table_name": "africa",
     "report_title": "Serengeti Tanzania"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Croatia/crete",
+    "photo_album": "crete.html",
+    "table_name": "croatia",
+    "report_title": "Crete"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Croatia/Dubrovick",
+    "photo_album": "dubrovick.html",
+    "table_name": "croatia",
+    "report_title": "Dubrovick"
   },
   {
     "location": "/Volumes/FinalCutPro/Kings_landing",
