@@ -123,7 +123,7 @@
     "location": "/Volumes/FinalCutPro/greece/ZESUS",
     "photo_album": "zesus.html",
     "table_name": "greece",
-    "report_title": "ZESUS"
+    "report_title": "Zeus"
   },
   {
     "location": "/Volumes/FinalCutPro/Basilica",
@@ -182,20 +182,32 @@
   {
     "location": "/Volumes/FinalCutPro/Croatia/crete",
     "photo_album": "crete.html",
-    "table_name": "croatia",
+    "table_name": "greece",
     "report_title": "Crete"
   },
   {
     "location": "/Volumes/FinalCutPro/Croatia/Dubrovick",
     "photo_album": "dubrovick.html",
     "table_name": "croatia",
-    "report_title": "Dubrovick"
+    "report_title": "Dubrovnik"
   },
   {
     "location": "/Volumes/FinalCutPro/Kings_landing",
     "photo_album": "kingslanding.html",
     "table_name": "croatia",
     "report_title": "Kings Landing"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Halloween2021",
+    "photo_album": "Halloween.html",
+    "table_name": "san_jose",
+    "report_title": "Halloween 2021"
+  },
+  {
+    "location": "/Volumes/michaelPhotos/Edlinburgh",
+    "photo_album": "Edlinburgh.html",
+    "table_name": "europe",
+    "report_title": "Edinburgh"
   },
   {
     "location": "/Volumes/michaelPhotos/milan/images",
