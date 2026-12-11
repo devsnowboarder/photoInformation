@@ -113,8 +113,6 @@
     "table_name": "greece",
     "report_title": "Delphi"
   },
-
-  /Volumes/FinalCutPro/greece/olympic_stadium
  {
     "location": "/Volumes/FinalCutPro/greece/olympic_stadium",
     "photo_album": "olympicStadium.html",
