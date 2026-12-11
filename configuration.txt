@@ -101,6 +101,20 @@
     "table_name": "greece",
     "report_title": "Olympia"
   },
+
+{
+    "location": "/Volumes/FinalCutPro/greece/Warmemorial",
+    "photo_album": "war_memorial.html",
+    "table_name": "greece",
+    "report_title": "War Memorial"
+  },
+
+  {
+    "location": "/Volumes/FinalCutPro/greece/Delphi",
+    "photo_album": "delphi.html",
+    "table_name": "greece",
+    "report_title": "Delphi"
+  },
   {
     "location": "/Volumes/FinalCutPro/Basilica",
     "photo_album": "basilica_photo.html",
