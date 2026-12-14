@@ -215,17 +215,17 @@
     "table_name": "italy",
     "report_title": "Milan"
   },
-   {
+  {
     "location": "/Volumes/FinalCutPro/italy/venice",
     "photo_album": "vience.html",
     "table_name": "italy",
     "report_title": "Venice"
   },
-   {
+  
+  {
     "location": "/Volumes/FinalCutPro/italy/rome",
     "photo_album": "rome.html",
     "table_name": "italy",
     "report_title": "Rome"
   }
-
 ]
