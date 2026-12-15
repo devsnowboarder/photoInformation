@@ -185,6 +185,20 @@
     "table_name": "greece",
     "report_title": "Crete"
   },
+
+   {
+    "location": "/Volumes/michaelPhotos/greece/Roman_Agora",
+    "photo_album": "roman_agora.html",
+    "table_name": "greece",
+    "report_title": "Roman Agora"
+  },
+
+   {
+    "location": "/Volumes/michaelPhotos/greece/Dafni_Monastery",
+    "photo_album": "dafni_monastery.html",
+    "table_name": "greece",
+    "report_title": "Dafni Monastery"
+  },
   {
     "location": "/Volumes/FinalCutPro/Croatia/Dubrovick",
     "photo_album": "dubrovick.html",
@@ -221,7 +235,7 @@
     "table_name": "italy",
     "report_title": "Venice"
   },
-  
+
   {
     "location": "/Volumes/FinalCutPro/italy/rome",
     "photo_album": "rome.html",
