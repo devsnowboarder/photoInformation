@@ -54,12 +54,6 @@
     "report_title": "England"
   },
   {
-    "location": "/Volumes/FinalCutPro/Royal_Yach_Britannia",
-    "photo_album": "royal_yach.html",
-    "table_name": "england",
-    "report_title": "Royal Yacht Britannia"
-  },
-  {
     "location": "/Volumes/FinalCutPro/AsiaFoodMarket",
     "photo_album": "asianfood_photo.html",
     "table_name": "asia",
@@ -71,12 +65,7 @@
     "table_name": "asia",
     "report_title": "Hiroshima Atomic Bomb"
   },
-  {
-    "location": "/Volumes/FinalCutPro/greece/acropolis",
-    "photo_album": "acropolis_photo.html",
-    "table_name": "greece",
-    "report_title": "Acropolis"
-  },
+
   {
     "location": "/Volumes/FinalCutPro/greece/Athen",
     "photo_album": "athen_photo.html",
@@ -101,12 +90,7 @@
     "table_name": "greece",
     "report_title": "Olympia"
   },
-  {
-    "location": "/Volumes/FinalCutPro/greece/Warmemorial",
-    "photo_album": "war_memorial.html",
-    "table_name": "greece",
-    "report_title": "War Memorial"
-  },
+
   {
     "location": "/Volumes/FinalCutPro/greece/Delphi",
     "photo_album": "delphi.html",
