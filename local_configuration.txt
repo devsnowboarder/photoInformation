@@ -5,6 +5,7 @@
     "table_name": "lois",
     "report_title": "Lois Photos"
   },
+
   {
     "location": "/Users/michaellau/Lois_Backup/cherryBlossom",
     "photo_album": "Lois_Cheery_Bloosome.html",

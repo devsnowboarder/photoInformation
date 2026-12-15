@@ -7,6 +7,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+
 import ollama
 import pymysql
 from PIL import Image, ImageOps
