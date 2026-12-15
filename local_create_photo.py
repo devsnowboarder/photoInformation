@@ -18,7 +18,7 @@ ALLOWED_EXTS = {".heic", ".jpg", ".jpeg"}
 EXCLUDED_EXTS = {".mp4", ".m4v", ".dng"}
 SCRIPT_DIR = Path(__file__).resolve().parent
 CRED_PATH = SCRIPT_DIR / "credential.txt"
-CONFIG_PATH = SCRIPT_DIR / "local_configiuration.txt"
+CONFIG_PATH = SCRIPT_DIR / "local_configuration.txt"
 DEFAULT_OUTPUT_DIR = SCRIPT_DIR / "phto_album_html"
 
 
