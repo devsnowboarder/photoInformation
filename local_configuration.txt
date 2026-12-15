@@ -1,0 +1,15 @@
+[
+  {
+    "location": "/Users/michaellau/Lois_Backup/Lois_More_Pictures",
+    "photo_album": "lois_photos.html",
+    "table_name": "lois",
+    "report_title": "Lois Photos"
+  },
+  {
+    "location": "/Users/michaellau/Lois_Backup/cherryBlossom",
+    "photo_album": "Lois_Cheery_Bloosome.html",
+    "table_name": "Japan",
+    "report_title": "Lois Cherry Bloosome"
+  }
+
+]
