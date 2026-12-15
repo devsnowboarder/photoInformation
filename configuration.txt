@@ -199,12 +199,7 @@
     "table_name": "greece",
     "report_title": "Dafni Monastery"
   },
-  {
-    "location": "/Volumes/FinalCutPro/Croatia/Dubrovick",
-    "photo_album": "dubrovick.html",
-    "table_name": "croatia",
-    "report_title": "Dubrovnik"
-  },
+
   {
     "location": "/Volumes/FinalCutPro/Kings_landing",
     "photo_album": "kingslanding.html",
@@ -241,5 +236,19 @@
     "photo_album": "rome.html",
     "table_name": "italy",
     "report_title": "Rome"
+  },
+
+   {
+    "location": "/Volumes/FinalCutPro/Croatia/Dubrovick",
+    "photo_album": "dubrovick.html",
+    "table_name": "croatia",
+    "report_title": "Dubrovnik"
+  },
+  {
+    "location": "/Volumes/michaelPhotos/montanaegro",
+    "photo_album": "montanaegro.html",
+    "table_name": "croatia",
+    "report_title": "Montanaegro"
   }
+
 ]
