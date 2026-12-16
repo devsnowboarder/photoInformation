@@ -597,7 +597,6 @@ def parse_args() -> argparse.Namespace:
     )
     return parser.parse_args()
 
-
 if __name__ == "__main__":
     args = parse_args()
     albums = read_album_configs(CONFIG_PATH)
