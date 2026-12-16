@@ -5,6 +5,13 @@
     "table_name": "lois",
     "report_title": "Lois Photos"
   },
+ {
+    "location": "/Volumes/IPHONE17/blueMosque",
+    "photo_album": "blue.html",
+    "table_name": "lois",
+    "report_title": "Blue Moss"
+  },
+
 
   {
     "location": "/Users/michaellau/Lois_Backup/cherryBlossom",

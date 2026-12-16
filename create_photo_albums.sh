@@ -1,110 +1,39 @@
+cat << 'EOF' > /Users/michaellau/python2026/photoInformation/localCopyHTML.sh
 #!/bin/bash
 set -euo pipefail
 
-# Resolve the directory where this script lives (works in both Jenkins & local runs)
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+# Configuration
+PROJECT_DIR="/Users/michaellau/python2026/photoInformation"
+VENV_PYTHON="$PROJECT_DIR/.venv/bin/python"
+LOCAL_HTML_DIR="$PROJECT_DIR/photo_album_html"
+REMOTE_USER="fastsnow"
+REMOTE_HOST="fastsnowboarder.com"
+REMOTE_DIR="~/public_html/photo_albums/lto/"
 
-echo "=== 0. Syncing Latest Code & configuration.txt from GitHub ==="
-if [ -d "$SCRIPT_DIR/.git" ]; then
-    git fetch origin main
-    if git cat-file -e origin/main:configuration.txt 2>/dev/null; then
-        echo "Pulling latest configuration.txt from GitHub (origin/main)..."
-        git checkout origin/main -- configuration.txt
-    else
-        echo "configuration.txt not found on origin/main; checking local fallback..."
-    fi
-fi
+# 1. Verify project directory and virtual environment
+cd "$PROJECT_DIR"
 
-# Fallback: copy local configuration.txt if stored outside git workspace and not pulled from GitHub
-if [ ! -f "$SCRIPT_DIR/configuration.txt" ] && [ -f "$HOME/.config/photoInformation/configuration.txt" ]; then
-    echo "Copying fallback configuration.txt from ~/.config/photoInformation/..."
-    cp -f "$HOME/.config/photoInformation/configuration.txt" "$SCRIPT_DIR/configuration.txt"
-fi
-
-# Verify configuration.txt exists before proceeding
-if [ ! -f "$SCRIPT_DIR/configuration.txt" ]; then
-    echo "Error: configuration.txt not found in GitHub or $HOME/.config/photoInformation/"
+if [ ! -x "$VENV_PYTHON" ]; then
+    echo "Error: Virtual environment Python not found at $VENV_PYTHON"
     exit 1
 fi
 
-echo "=== 1. Setting up Python Virtual Environment ==="
-# Prefer Homebrew Python 3.12+ if available, otherwise fallback to system python3
-PYTHON_BIN="$(command -v python3)"
-for candidate in /opt/homebrew/bin/python3.14 /opt/homebrew/bin/python3.13 /opt/homebrew/bin/python3.12 /opt/homebrew/bin/python3; do
-    if [ -x "$candidate" ]; then
-        PYTHON_BIN="$candidate"
-        break
-    fi
-done
+# 2. Run the local photo processing and HTML generation script
+echo "=== Starting local_create_photo.py ==="
+"$VENV_PYTHON" local_create_photo.py
 
-if [ -d "$SCRIPT_DIR/.venv" ]; then
-    VENV_DIR="$SCRIPT_DIR/.venv"
-elif [ -d "$SCRIPT_DIR/venv" ]; then
-    VENV_DIR="$SCRIPT_DIR/venv"
-else
-    VENV_DIR="$SCRIPT_DIR/.venv"
-    echo "Creating virtual environment at $VENV_DIR using $PYTHON_BIN..."
-    "$PYTHON_BIN" -m venv "$VENV_DIR"
-fi
-
-# Activate virtual environment
-source "$VENV_DIR/bin/activate"
-
-echo "=== 2. Installing / Verifying Dependencies ==="
-pip install --upgrade pip --quiet
-if [ -f "$SCRIPT_DIR/requirements.txt" ]; then
-    pip install -r "$SCRIPT_DIR/requirements.txt" --quiet
-fi
-# Ensure core packages exist even if requirements.txt is incomplete
-pip install ollama pymysql pillow pillow-heif --quiet
-
-echo "=== 3. Checking Local Ollama Service & Model ==="
-export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-OLLAMA_STARTED_BY_JOB=0
-
-cleanup() {
-    if [ "$OLLAMA_STARTED_BY_JOB" -eq 1 ] && [ -n "${OLLAMA_PID:-}" ]; then
-        echo "Stopping job-scoped Ollama server (PID: $OLLAMA_PID)..."
-        kill "$OLLAMA_PID" 2>/dev/null || true
-    fi
-}
-trap cleanup EXIT
-
-if ! curl -sf http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
-    echo "Ollama server not running. Starting temporary Ollama instance..."
-    ollama serve >/tmp/ollama_jenkins.log 2>&1 &
-    OLLAMA_PID=$!
-    OLLAMA_STARTED_BY_JOB=1
-    sleep 5
-fi
-
-# Verify llava model is pulled
-if ! ollama list | grep -q "^llava"; then
-    echo "Pulling llava model..."
-    ollama pull llava
-fi
-
-echo "=== 4. Running Photo Album Pipeline ==="
-if [ -f "$SCRIPT_DIR/create_photo_albums.py" ]; then
-    echo "Running create_photo_albums.py..."
-    python "$SCRIPT_DIR/create_photo_albums.py"
-else
-    echo "Error: create_photo_albums.py not found in $SCRIPT_DIR"
+# 3. Verify HTML files exist before syncing
+if ! compgen -G "$LOCAL_HTML_DIR/*.html" > /dev/null; then
+    echo "Error: No .html files found in $LOCAL_HTML_DIR"
     exit 1
 fi
 
-echo "=== 5. Deploying Generated Albums to fastsnowboarder.com ==="
-LOCAL_OUTPUT_DIR="$SCRIPT_DIR/albums/"
-REMOTE_DEST_DIR="fastsnow@fastsnowboarder.com:~/public_html/photo_albums/"
+# 4. Sync generated HTML files to fastsnowboarder.com
+echo "=== Syncing HTML albums to ${REMOTE_HOST}:${REMOTE_DIR} ==="
+rsync -avz --progress \
+    --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
+    "$LOCAL_HTML_DIR/"*.html \
+    "${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_DIR}"
 
-if [ -d "$LOCAL_OUTPUT_DIR" ]; then
-    rsync -avz --partial --bwlimit=2000 \
-        --exclude='*.HEIC' --exclude='*.heic' --exclude='*.MOV' --exclude='*.mov' \
-        -e "ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ConnectTimeout=30 -o BatchMode=yes" \
-        "$LOCAL_OUTPUT_DIR" "$REMOTE_DEST_DIR"
-else
-    echo "Warning: Output directory $LOCAL_OUTPUT_DIR not found; skipping rsync."
-fi
-
-echo "=== Build & Deployment Complete ==="
+echo "=== Sync complete! ==="
+EOF
