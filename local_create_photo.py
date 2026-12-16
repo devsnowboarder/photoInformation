@@ -504,6 +504,7 @@ if __name__ == "__main__":
             report_title = album["report_title"]
             report_file = output_dir / album["photo_album"]
 
+
             print(f"=== [{idx}/{len(albums)}] Processing: {report_title} ({target_dir}) ===")
             if not target_dir.is_dir():
                 print(f"Skipping missing folder: {target_dir}\n")

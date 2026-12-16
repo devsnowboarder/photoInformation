@@ -8,6 +8,7 @@ HTML_DIR="${PROJECT_DIR}/photo_album_html"
 cd "${PROJECT_DIR}"
 "${VENV_PYTHON}" local_create_photo.py
 
+
 if compgen -G "${HTML_DIR}/*.html" >/dev/null; then
     scp "${HTML_DIR}"/*.html fastsnow@fastsnowboarder.com:~/public_html/photo_albums/lto/
     echo "Uploaded HTML albums from ${HTML_DIR}"
