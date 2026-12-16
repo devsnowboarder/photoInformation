@@ -1,58 +1,133 @@
 [
-
-
-{
+  {
+    "location": "/Volumes/FinalCutPro/NewYork/warWarriors",
+    "photo_album": "War_Warriors.html",
+    "table_name": "newyork",
+    "report_title": "War Warriors"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/newyork/Empire",
+    "photo_album": "empire.html",
+    "table_name": "newyork",
+    "report_title": "Empire State Building"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/newyork/statueLibrirty",
+    "photo_album": "statue_librirty.html",
+    "table_name": "newyork",
+    "report_title": "Statue of Liberty"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Angel_Island",
+    "photo_album": "angel_island.html",
+    "table_name": "sanfrancisco",
+    "report_title": "Angel Island"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/NewYork/immigrations",
+    "photo_album": "NewYork_Immigration.html",
+    "table_name": "newyork",
+    "report_title": "Immigration"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/NewYork/egypt",
+    "photo_album": "NewYork_Egypt.html",
+    "table_name": "newyork",
+    "report_title": "Egypt"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/newyork/paintings",
+    "photo_album": "New_York_Painting.html",
+    "table_name": "newyork",
+    "report_title": "Paintings"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Bath",
+    "photo_album": "bath.html",
+    "table_name": "england",
+    "report_title": "Bath"
+  },
+  {
     "location": "/Volumes/FinalCutPro/England",
     "photo_album": "england.html",
     "table_name": "england",
-    "report_title": "Royal Yach Britannia"
+    "report_title": "England"
   },
-
-{
-    "location": "/Volumes/FinalCutPro/Royal_Yach_Britannia",
-    "photo_album": "royal_yach.html",
-    "table_name": "england",
-    "report_title": "Royal Yach Britannia"
+  {
+    "location": "/Volumes/FinalCutPro/AsiaFoodMarket",
+    "photo_album": "asianfood_photo.html",
+    "table_name": "asia",
+    "report_title": "Asian Food Market"
   },
-
   {
     "location": "/Volumes/FinalCutPro/hiroshima",
     "photo_album": "hiroshima_photo.html",
     "table_name": "asia",
-    "report_title": "Hiroshima Photo Atomic bomb"
+    "report_title": "Hiroshima Atomic Bomb"
+  },
+
+  {
+    "location": "/Volumes/FinalCutPro/greece/Athen",
+    "photo_album": "athen_photo.html",
+    "table_name": "greece",
+    "report_title": "Athens"
   },
   {
-    "location": "/Volumes/FinalCutPro/greece/acropolis",
-    "photo_album": "acropolis_photo.html",
+    "location": "/Volumes/FinalCutPro/greece/Archaelogical",
+    "photo_album": "Archaelogical.html",
     "table_name": "greece",
-    "report_title": "Acropolis Photos"
+    "report_title": "Archaeological"
   },
   {
     "location": "/Volumes/FinalCutPro/greece/Santorini_day2",
     "photo_album": "santorini_photo.html",
     "table_name": "greece",
-    "report_title": "Santorini Photoa"
+    "report_title": "Santorini"
   },
   {
     "location": "/Volumes/FinalCutPro/greece/Olympia",
     "photo_album": "olympia_photo.html",
     "table_name": "greece",
-    "report_title": "Olympia Photoa"
+    "report_title": "Olympia"
   },
 
+  {
+    "location": "/Volumes/FinalCutPro/greece/Delphi",
+    "photo_album": "delphi.html",
+    "table_name": "greece",
+    "report_title": "Delphi"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/greece/olympic_stadium",
+    "photo_album": "olympicStadium.html",
+    "table_name": "greece",
+    "report_title": "Olympic Stadium"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/greece/ZESUS",
+    "photo_album": "zesus.html",
+    "table_name": "greece",
+    "report_title": "Zeus"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Basilica",
+    "photo_album": "basilica_photo.html",
+    "table_name": "turkey",
+    "report_title": "Basilica"
+  },
   {
     "location": "/Volumes/FinalCutPro/cappadocia",
     "photo_album": "cappadocia_photo.html",
     "table_name": "turkey",
-    "report_title": "Cappadocia Photoa"
+    "report_title": "Cappadocia"
   },
-   {
+  {
     "location": "/Volumes/FinalCutPro/SF49ers",
     "photo_album": "sf49ers_photo.html",
     "table_name": "sports",
     "report_title": "San Francisco 49ers"
   },
-    {
+  {
     "location": "/Volumes/FinalCutPro/Giants",
     "photo_album": "sfgiants_photo.html",
     "table_name": "sports",
@@ -70,12 +145,94 @@
     "table_name": "asia",
     "report_title": "South Korea 2016"
   },
-
-   {
+  {
     "location": "/Volumes/FinalCutPro/DMZ",
     "photo_album": "dmz_zone.html",
     "table_name": "asia",
     "report_title": "DMZ 2026"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/titanic",
+    "photo_album": "titanic.html",
+    "table_name": "sandiego",
+    "report_title": "Titanic"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Seregeti_Tanzania",
+    "photo_album": "tanzania.html",
+    "table_name": "africa",
+    "report_title": "Serengeti Tanzania"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Croatia/crete",
+    "photo_album": "crete.html",
+    "table_name": "greece",
+    "report_title": "Crete"
+  },
+
+   {
+    "location": "/Volumes/michaelPhotos/greece/Roman_Agora",
+    "photo_album": "roman_agora.html",
+    "table_name": "greece",
+    "report_title": "Roman Agora"
+  },
+
+   {
+    "location": "/Volumes/michaelPhotos/greece/Dafni_Monastery",
+    "photo_album": "dafni_monastery.html",
+    "table_name": "greece",
+    "report_title": "Dafni Monastery"
+  },
+
+  {
+    "location": "/Volumes/FinalCutPro/Kings_landing",
+    "photo_album": "kingslanding.html",
+    "table_name": "croatia",
+    "report_title": "Kings Landing"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/Halloween2021",
+    "photo_album": "Halloween.html",
+    "table_name": "san_jose",
+    "report_title": "Halloween 2021"
+  },
+  {
+    "location": "/Volumes/michaelPhotos/Edlinburgh",
+    "photo_album": "Edlinburgh.html",
+    "table_name": "europe",
+    "report_title": "Edinburgh"
+  },
+  {
+    "location": "/Volumes/michaelPhotos/milan/images",
+    "photo_album": "milan.html",
+    "table_name": "italy",
+    "report_title": "Milan"
+  },
+  {
+    "location": "/Volumes/FinalCutPro/italy/venice",
+    "photo_album": "vience.html",
+    "table_name": "italy",
+    "report_title": "Venice"
+  },
+
+  {
+    "location": "/Volumes/FinalCutPro/italy/rome",
+    "photo_album": "rome.html",
+    "table_name": "italy",
+    "report_title": "Rome"
+  },
+
+   {
+    "location": "/Volumes/FinalCutPro/Croatia/Dubrovick",
+    "photo_album": "dubrovick.html",
+    "table_name": "croatia",
+    "report_title": "Dubrovnik"
+  },
+  {
+    "location": "/Volumes/michaelPhotos/montanaegro",
+    "photo_album": "montanaegro.html",
+    "table_name": "croatia",
+    "report_title": "Montanaegro"
   }
 
 ]

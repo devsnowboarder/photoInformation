@@ -1,18 +1,22 @@
+import argparse
 import base64
 import hashlib
 import html
 import io
 import json
+import os
 import re
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
 import ollama
 import pymysql
+import pymysql.cursors
 from PIL import Image, ImageOps
 from pillow_heif import register_heif_opener
 
-register_heif_opener()  # Required to read Apple .HEIC files
+register_heif_opener()
 
 ALLOWED_EXTS = {".heic", ".jpg", ".jpeg"}
 EXCLUDED_EXTS = {".mp4", ".m4v", ".dng"}
@@ -46,7 +50,6 @@ def read_album_configs(config_path: Path = CONFIG_PATH) -> list[dict[str, str]]:
         parsed = json.loads(raw_text)
         albums = parsed if isinstance(parsed, list) else [parsed]
     else:
-        # Backward-compatible fallback for single key=value configuration.txt
         albums = [load_key_value_file(config_path)]
 
     validated: list[dict[str, str]] = []
@@ -84,10 +87,19 @@ def get_mysql_connection(cred_path: Path = CRED_PATH) -> pymysql.connections.Con
         database=creds["database"],
         charset="utf8mb4",
         autocommit=False,
+        connect_timeout=15,
+        read_timeout=120,
+        write_timeout=120,
     )
 
 
+def ensure_connected(conn: pymysql.connections.Connection) -> None:
+    """Ping the server and reconnect automatically if an idle or packet timeout dropped the socket."""
+    conn.ping(reconnect=True)
+
+
 def init_album_table(conn: pymysql.connections.Connection, table_name: str) -> None:
+    ensure_connected(conn)
     create_sql = f"""
     CREATE TABLE IF NOT EXISTS `{table_name}` (
         id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -121,9 +133,10 @@ def compute_file_sha256(file_path: Path) -> str:
 
 
 def compute_visual_fingerprint(img: Image.Image) -> str:
-    """Computes a 64-bit difference hash (dHash) to catch duplicate images even if re-saved."""
-    gray = img.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
-    pixels = list(gray.getdata())
+    gray = img.convert("L").resize((9, 8), Image.Resampling.BILINEAR)
+    pixels = list(
+        gray.get_flattened_data() if hasattr(gray, "get_flattened_data") else gray.getdata()
+    )
     bits = []
     for row in range(8):
         offset = row * 9
@@ -132,38 +145,59 @@ def compute_visual_fingerprint(img: Image.Image) -> str:
     return f"{int(''.join(bits), 2):016x}"
 
 
-def prepare_image_bytes(
-    image_path: Path, max_edge: int = 1280, quality: int = 85
-) -> tuple[bytes, str, str]:
+def encode_jpeg_variant(rgb_img: Image.Image, max_edge: int, quality: int) -> bytes:
+    variant = rgb_img.copy()
+    variant.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    variant.save(buf, format="JPEG", quality=quality, optimize=True)
+    return buf.getvalue()
+
+
+def prepare_image_variants(
+    image_path: Path, full_max_edge: int = 1280, full_quality: int = 84
+) -> tuple[bytes, bytes, str, str]:
     with Image.open(image_path) as img:
         img = ImageOps.exif_transpose(img)
         orientation = "portrait" if img.height > img.width else "landscape"
         visual_hash = compute_visual_fingerprint(img)
-        img = img.convert("RGB")
-        img.thumbnail((max_edge, max_edge))
-        buf = io.BytesIO()
-        img.save(buf, format="JPEG", quality=quality)
-        return buf.getvalue(), orientation, visual_hash
+        rgb_img = img.convert("RGB")
+
+        thumb_edge = 640 if orientation == "portrait" else 480
+        thumb_quality = max(55, full_quality - 6)
+        full_bytes = encode_jpeg_variant(rgb_img, max_edge=full_max_edge, quality=full_quality)
+        thumb_bytes = encode_jpeg_variant(rgb_img, max_edge=thumb_edge, quality=thumb_quality)
+        return full_bytes, thumb_bytes, orientation, visual_hash
+
+
+def _preprocess_worker(
+    task: tuple[Path, int, int]
+) -> tuple[Path, str | None, bytes | None, bytes | None, str | None, str | None, str | None]:
+    file_path, full_max_edge, full_quality = task
+    try:
+        sha = compute_file_sha256(file_path)
+        full_bytes, thumb_bytes, orientation, visual_hash = prepare_image_variants(
+            file_path, full_max_edge=full_max_edge, full_quality=full_quality
+        )
+        return file_path, sha, full_bytes, thumb_bytes, orientation, visual_hash, None
+    except Exception as exc:
+        return file_path, None, None, None, None, None, str(exc)
 
 
 def analyze_photo(
-    image_path: Path, img_bytes: bytes, orientation: str, model: str = "llava"
+    full_bytes: bytes, thumb_bytes: bytes, orientation: str, model: str = "llava"
 ) -> dict:
     prompt = (
         "Analyze this photo and return a JSON object with this single key:\n"
         "- description: A single, concise sentence (maximum 20 words, one sentence only) describing the main subject or scene."
     )
+    # Use thumb_bytes (480-640px) for faster vision tokenization with identical summary quality
     response = ollama.chat(
         model=model,
-        messages=[{"role": "user", "content": prompt, "images": [img_bytes]}],
+        messages=[{"role": "user", "content": prompt, "images": [thumb_bytes]}],
         format="json",
+        keep_alive="10m",
     )
     parsed = json.loads(response["message"]["content"])
-
-    thumb_edge = 640 if orientation == "portrait" else 480
-    thumb_bytes, _, _ = prepare_image_bytes(image_path, max_edge=thumb_edge, quality=78)
-    full_bytes, _, _ = prepare_image_bytes(image_path, max_edge=1280, quality=84)
-
     parsed["orientation"] = orientation
     parsed["thumbnail_b64"] = base64.b64encode(thumb_bytes).decode("ascii")
     parsed["full_b64"] = base64.b64encode(full_bytes).decode("ascii")
@@ -184,9 +218,9 @@ def _get_valid_photos(folder: Path) -> list[Path]:
 def prune_deleted_from_mysql(
     conn: pymysql.connections.Connection, folder: Path, table_name: str
 ) -> int:
-    """Deletes MySQL records for files that were erased from the local folder."""
     current_files = {f.name for f in _get_valid_photos(folder)}
 
+    ensure_connected(conn)
     with conn.cursor() as cur:
         cur.execute(
             f"SELECT id, file_name FROM `{table_name}` WHERE source_folder = %s",
@@ -200,6 +234,7 @@ def prune_deleted_from_mysql(
         print("No deleted local files found in MySQL.")
         return 0
 
+    ensure_connected(conn)
     with conn.cursor() as cur:
         cur.executemany(
             f"DELETE FROM `{table_name}` WHERE id = %s",
@@ -218,24 +253,36 @@ def scan_and_store_mysql(
     folder: Path,
     table_name: str,
     model: str = "llava",
-) -> int:
+    full_max_edge: int = 1280,
+    full_quality: int = 84,
+    workers: int | None = None,
+) -> tuple[int, int]:
     photo_files = _get_valid_photos(folder)
 
+    ensure_connected(conn)
     with conn.cursor() as cur:
         cur.execute(
-            f"SELECT sha256, visual_hash FROM `{table_name}` WHERE source_folder = %s",
+            f"SELECT file_name, sha256, visual_hash FROM `{table_name}` WHERE source_folder = %s",
             (str(folder),),
         )
         existing_rows = cur.fetchall()
 
-    seen_sha256 = {r[0] for r in existing_rows}
-    seen_visual_hashes = {r[1] for r in existing_rows}
+    seen_names = {r[0] for r in existing_rows}
+    seen_sha256 = {r[1] for r in existing_rows}
+    seen_visual_hashes = {r[2] for r in existing_rows}
 
-    skipped_dupes = 0
+    # Fast-skip files already tracked by filename without re-reading MBs from disk
+    candidate_files = [f for f in photo_files if f.name not in seen_names]
+    skipped_dupes = len(photo_files) - len(candidate_files)
     newly_scanned = 0
+
     print(
-        f"Found {len(photo_files)} .heic/.jpg/.jpeg files ({len(seen_sha256)} already in {table_name})\n"
+        f"Found {len(photo_files)} files ({skipped_dupes} already cached, {len(candidate_files)} to inspect)\n"
     )
+
+    if not candidate_files:
+        print("MySQL sync complete: 0 new inserted, all files cached.")
+        return 0, skipped_dupes
 
     insert_sql = f"""
     INSERT INTO `{table_name}` (
@@ -244,53 +291,62 @@ def scan_and_store_mysql(
     ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
     """
 
-    for index, file_path in enumerate(photo_files, start=1):
-        try:
-            file_sha256 = compute_file_sha256(file_path)
-            if file_sha256 in seen_sha256:
-                skipped_dupes += 1
-                continue
+    max_workers = workers or min(8, os.cpu_count() or 4)
+    tasks = [(fp, full_max_edge, full_quality) for fp in candidate_files]
 
-            img_bytes, orientation, visual_hash = prepare_image_bytes(
-                file_path, max_edge=1280, quality=85
+    with ProcessPoolExecutor(max_workers=max_workers) as pool:
+        futures = [pool.submit(_preprocess_worker, t) for t in tasks]
+        for idx, future in enumerate(as_completed(futures), start=1):
+            file_path, file_sha256, full_bytes, thumb_bytes, orientation, visual_hash, err = (
+                future.result()
             )
-            if visual_hash in seen_visual_hashes:
-                skipped_dupes += 1
-                print(f"[{index}/{len(photo_files)}] Skipping visual duplicate: {file_path.name}")
+            if err or not file_sha256 or not full_bytes or not thumb_bytes or not orientation or not visual_hash:
+                print(f"Failed preprocessing {file_path.name}: {err}")
                 continue
 
-            print(f"[{index}/{len(photo_files)}] Analyzing NEW photo: {file_path.name}...")
-            info = analyze_photo(file_path, img_bytes, orientation, model=model)
+            if file_sha256 in seen_sha256 or visual_hash in seen_visual_hashes:
+                skipped_dupes += 1
+                print(f"[{idx}/{len(candidate_files)}] Skipping duplicate: {file_path.name}")
+                continue
 
-            with conn.cursor() as cur:
-                cur.execute(
-                    insert_sql,
-                    (
-                        file_sha256,
-                        visual_hash,
-                        file_path.name,
-                        str(folder),
-                        orientation,
-                        info.get("description", ""),
-                        json.dumps([]),
-                        info["thumbnail_b64"],
-                        info["full_b64"],
-                        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                    ),
-                )
-            conn.commit()
-            seen_sha256.add(file_sha256)
-            seen_visual_hashes.add(visual_hash)
-            newly_scanned += 1
-            print(f"  Inserted into MySQL -> {info.get('description', '')}")
-        except Exception as e:
-            conn.rollback()
-            print(f"Failed on {file_path.name}: {e}")
+            try:
+                print(f"[{idx}/{len(candidate_files)}] Analyzing NEW photo: {file_path.name}...")
+                info = analyze_photo(full_bytes, thumb_bytes, orientation, model=model)
+
+                ensure_connected(conn)
+                with conn.cursor() as cur:
+                    cur.execute(
+                        insert_sql,
+                        (
+                            file_sha256,
+                            visual_hash,
+                            file_path.name,
+                            str(folder),
+                            orientation,
+                            info.get("description", ""),
+                            json.dumps([]),
+                            info["thumbnail_b64"],
+                            info["full_b64"],
+                            datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                        ),
+                    )
+                conn.commit()
+                seen_sha256.add(file_sha256)
+                seen_visual_hashes.add(visual_hash)
+                newly_scanned += 1
+                print(f"  Inserted into MySQL -> {info.get('description', '')}")
+            except Exception as e:
+                if conn.open:
+                    try:
+                        conn.rollback()
+                    except pymysql.MySQLError:
+                        pass
+                print(f"Failed on {file_path.name}: {e}")
 
     print(
         f"\nMySQL sync complete: {newly_scanned} new inserted, {skipped_dupes} cached/duplicates skipped."
     )
-    return skipped_dupes
+    return newly_scanned, skipped_dupes
 
 
 def _build_card_html(item: dict) -> str:
@@ -322,53 +378,63 @@ def export_html_from_mysql(
     source_folder: Path,
     table_name: str,
     report_title: str,
+    batch_size: int = 10,
 ) -> None:
+    landscape_cards: list[str] = []
+    portrait_cards: list[str] = []
+
+    # 1. Fetch lightweight sorted row IDs first so we never stream one massive multi-MB packet
+    ensure_connected(conn)
     with conn.cursor() as cur:
         cur.execute(
             f"""
-            SELECT file_name, orientation, description, thumbnail_b64, full_b64
+            SELECT id
             FROM `{table_name}`
             WHERE source_folder = %s
             ORDER BY file_name ASC
             """,
             (str(source_folder),),
         )
-        rows = cur.fetchall()
+        row_ids = [r[0] for r in cur.fetchall()]
 
-    results = [
-        {
-            "file_name": row[0],
-            "orientation": row[1],
-            "description": row[2],
-            "thumbnail_b64": row[3],
-            "full_b64": row[4],
-        }
-        for row in rows
-    ]
+    # 2. Fetch Base64 payloads in small batches with reconnect protection between chunks
+    for start in range(0, len(row_ids), batch_size):
+        chunk_ids = row_ids[start : start + batch_size]
+        placeholders = ", ".join(["%s"] * len(chunk_ids))
+        ensure_connected(conn)
+        with conn.cursor() as cur:
+            cur.execute(
+                f"""
+                SELECT file_name, orientation, description, thumbnail_b64, full_b64
+                FROM `{table_name}`
+                WHERE id IN ({placeholders})
+                ORDER BY file_name ASC
+                """,
+                tuple(chunk_ids),
+            )
+            for row in cur.fetchall():
+                item = {
+                    "file_name": row[0],
+                    "orientation": row[1],
+                    "description": row[2],
+                    "thumbnail_b64": row[3],
+                    "full_b64": row[4],
+                }
+                card = _build_card_html(item)
+                if item["orientation"] == "portrait":
+                    portrait_cards.append(card)
+                else:
+                    landscape_cards.append(card)
 
-    landscape_items = [r for r in results if r.get("orientation") != "portrait"]
-    portrait_items = [r for r in results if r.get("orientation") == "portrait"]
     safe_title = html.escape(report_title)
-
     sections_html = []
-    if landscape_items:
-        landscape_cards = "".join(_build_card_html(item) for item in landscape_items)
+    if landscape_cards:
         sections_html.append(
-            f"""
-            <section class="gallery-section">
-                <div class="grid">{landscape_cards}</div>
-            </section>
-            """
+            f'<section class="gallery-section"><div class="grid">{"".join(landscape_cards)}</div></section>'
         )
-
-    if portrait_items:
-        portrait_cards = "".join(_build_card_html(item) for item in portrait_items)
+    if portrait_cards:
         sections_html.append(
-            f"""
-            <section class="gallery-section">
-                <div class="grid">{portrait_cards}</div>
-            </section>
-            """
+            f'<section class="gallery-section"><div class="grid">{"".join(portrait_cards)}</div></section>'
         )
 
     page_html = f"""<!DOCTYPE html>
@@ -483,11 +549,68 @@ document.addEventListener('keydown', e => {{
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(page_html, encoding="utf-8")
     output_path.chmod(0o644)
-    print(f"HTML report saved to: {output_path.resolve()}")
+    size_mb = output_path.stat().st_size / (1024 * 1024)
+    print(f"HTML report saved to: {output_path.resolve()} ({size_mb:.2f} MB)")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Sync photo folders to MySQL and export HTML albums.")
+    parser.add_argument(
+        "--export-only",
+        action="store_true",
+        help="Skip disk scanning/Ollama and regenerate HTML files directly from MySQL.",
+    )
+    parser.add_argument(
+        "--force-export",
+        action="store_true",
+        help="Regenerate HTML even if no photos were added or removed.",
+    )
+    parser.add_argument(
+        "--album",
+        type=str,
+        default=None,
+        help="Only process albums whose report_title or photo_album matches this text (case-insensitive).",
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default="llava",
+        help="Ollama vision model to use for new photos (default: llava).",
+    )
+    parser.add_argument(
+        "--max-edge",
+        type=int,
+        default=1280,
+        help="Max pixel dimension for full-size lightbox images (default: 1280).",
+    )
+    parser.add_argument(
+        "--quality",
+        type=int,
+        default=84,
+        help="JPEG compression quality 1-95 for full-size images (default: 84).",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=None,
+        help="Number of CPU worker processes for image decoding/resizing (default: auto).",
+    )
+    return parser.parse_args()
 
 
 if __name__ == "__main__":
+    args = parse_args()
     albums = read_album_configs(CONFIG_PATH)
+
+    if args.album:
+        needle = args.album.lower()
+        albums = [
+            a
+            for a in albums
+            if needle in a["report_title"].lower() or needle in a["photo_album"].lower()
+        ]
+        if not albums:
+            raise SystemExit(f"No album in configuration.txt matched '{args.album}'.")
 
     conn = get_mysql_connection(CRED_PATH)
     try:
@@ -499,14 +622,30 @@ if __name__ == "__main__":
             report_file = output_dir / album["photo_album"]
 
             print(f"=== [{idx}/{len(albums)}] Processing: {report_title} ({target_dir}) ===")
-            if not target_dir.is_dir():
-                print(f"Skipping missing folder: {target_dir}\n")
-                continue
-
             init_album_table(conn, table_name)
-            prune_deleted_from_mysql(conn, target_dir, table_name)
-            scan_and_store_mysql(conn, target_dir, table_name, model="llava")
-            export_html_from_mysql(conn, report_file, target_dir, table_name, report_title)
+
+            pruned = 0
+            newly_scanned = 0
+            if not args.export_only:
+                if not target_dir.is_dir():
+                    print(f"Skipping missing folder: {target_dir}\n")
+                    continue
+                pruned = prune_deleted_from_mysql(conn, target_dir, table_name)
+                newly_scanned, _ = scan_and_store_mysql(
+                    conn,
+                    target_dir,
+                    table_name,
+                    model=args.model,
+                    full_max_edge=args.max_edge,
+                    full_quality=args.quality,
+                    workers=args.workers,
+                )
+
+            if args.export_only or args.force_export or pruned > 0 or newly_scanned > 0 or not report_file.is_file():
+                export_html_from_mysql(conn, report_file, target_dir, table_name, report_title)
+            else:
+                print(f"No changes detected; skipping HTML export for {report_file.name}.")
             print()
     finally:
-        conn.close()
+        if conn.open:
+            conn.close()

@@ -6,15 +6,6 @@
     "report_title": "Lois Photos"
   },
 
-
-
-  {
-    "location": " /Volumes/IPHONE17/guatameta",
-    "photo_album": "test.html",
-    "table_name": "test",
-    "report_title": "test"
-  },
-
   {
     "location": "/Users/michaellau/Lois_Backup/cherryBlossom",
     "photo_album": "Lois_Cheery_Bloosome.html",
